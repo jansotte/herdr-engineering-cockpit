@@ -693,7 +693,9 @@ export function main(argv) {
   }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Run as a command (not imported). Real paths: node resolves links in its own URL but not in argv.
+const real = (p) => { try { return realpathSync(p); } catch { return resolve(p); } };
+if (process.argv[1] && real(process.argv[1]) === real(fileURLToPath(import.meta.url))) {
   const { code, out } = main(process.argv.slice(2));
   // With --json, errors are JSON on stdout too, so callers (the cockpit UI) read one stream.
   (code === 0 || process.argv.includes("--json") ? process.stdout : process.stderr).write(out + "\n");

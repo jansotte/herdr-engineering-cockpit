@@ -15,4 +15,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test tests/core.test.mjs tests/gitdata.test.mjs tests/guide.test.mjs tests/platform.test.mjs tests/routing.test.mjs tests/store.test.mjs tests/tasklist.test.mjs tests/workflows.test.mjs
+      - run: node --test --test-reporter=spec tests/core.test.mjs tests/gitdata.test.mjs tests/guide.test.mjs tests/platform.test.mjs tests/routing.test.mjs tests/store.test.mjs tests/tasklist.test.mjs tests/workflows.test.mjs

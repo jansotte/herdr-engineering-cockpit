@@ -1,7 +1,7 @@
 // Installing on a computer that never had the cockpit, and what differs on macOS.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, symlinkSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
@@ -63,4 +63,11 @@ test("the Codex usage reader's shell script", posix, (t) => {
   writeFileSync(join(d, "sessions/2026/rollout-1.jsonl"), '{"a":1}\n{"rate_limits":{"old":1}}\n{"rate_limits":{"new":1}}\n');
   const script = JSON.parse(/const CODEX_SH = (".+");/.exec(read("herdr-app/mods/cockpit/sidebar.js"))[1]);
   assert.equal(spawnSync("sh", ["-c", script], { encoding: "utf8", env: { ...process.env, CODEX_HOME: d } }).stdout.trim(), '{"rate_limits":{"new":1}}');
+});
+
+test("the cockpit command works through a linked folder", (t) => {
+  const d = scratch(t), link = join(d, "link");
+  symlinkSync(join(REPO, "herdr-app/mods/cockpit"), link, "junction");
+  assert.match(spawnSync(process.execPath, [join(link, "bin/cockpit.mjs"), "roles"], { encoding: "utf8" }).stdout, /^lead/m);
+  rmSync(link, { recursive: false, force: true });
 });
