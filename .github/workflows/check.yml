@@ -1,0 +1,18 @@
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/core.test.mjs tests/gitdata.test.mjs tests/guide.test.mjs tests/platform.test.mjs tests/routing.test.mjs tests/store.test.mjs tests/tasklist.test.mjs tests/workflows.test.mjs

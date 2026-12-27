@@ -1,0 +1,60 @@
+{
+  "_about": "How each provider is started for each access mode, and what is actually enforced. The only place permission flags live: the launcher, `cockpit run` and the generated hc templates all build commands from here. {taskDir} / {taskDirHome} are the task's record folder (absolute / ~-relative); {taskTools} the task-folder rules alone, {readOnlyTools} the read-only list plus them. Claude gets the task folder through allow rules, not --add-dir: --add-dir takes several values (it swallowed the prompt) and asks to trust every new folder; taskArgs and taskTools are only added when a task record exists. capabilities: read, write (repository files), task-notes (can write its task record), orchestrate (can run hc / cockpit), commit (can run git commit). enforcement: os-sandbox (operating system), tool-permissions (the agent tool's own permission rules, not an OS sandbox), none (the tool's normal behaviour).",
+  "claude": {
+    "name": "Claude Code",
+    "enabled": true,
+    "argv": ["claude"],
+    "model": ["--model", "{model}"],
+    "readOnlyTools": ["Read", "Grep", "Glob", "Bash(git status *)", "Bash(git diff *)", "Bash(git log *)", "Bash(git show *)", "Bash(git blame *)", "Bash(git branch *)", "Bash(hc send *)", "Bash(hc read *)", "Bash(cockpit task *)"],
+    "taskTools": ["Read({taskDirHome}/**)", "Write({taskDirHome}/**)", "Edit({taskDirHome}/**)"],
+    "access": {
+      "read-only": {
+        "args": ["--permission-mode", "dontAsk", "--allowedTools={readOnlyTools}"],
+        "enforcement": "tool-permissions",
+        "capabilities": ["read", "task-notes", "orchestrate"],
+        "enforced": "Claude Code denies every tool not on the allowlist (reading, git inspection, hc send/read, cockpit task, and writing inside the task record folder). Verified: workspace writes and shell redirects are denied. This is Claude Code's permission system, not an operating-system sandbox."
+      },
+      "edit": {
+        "args": ["--permission-mode", "auto"],
+        "taskArgs": ["--allowedTools={taskTools}"],
+        "enforcement": "tool-permissions",
+        "capabilities": ["read", "write", "task-notes", "orchestrate", "commit"],
+        "enforced": "Claude Code auto mode: file edits and shell commands run without asking; a safety classifier still blocks risky actions. Not an operating-system sandbox."
+      },
+      "default": {
+        "args": [],
+        "taskArgs": ["--allowedTools={taskTools}"],
+        "enforcement": "none",
+        "capabilities": ["read", "write", "task-notes", "orchestrate", "commit"],
+        "enforced": "Your normal Claude Code permission settings apply."
+      }
+    }
+  },
+  "codex": {
+    "name": "Codex",
+    "enabled": true,
+    "argv": ["codex", "--no-daemon"],
+    "model": ["-m", "{model}"],
+    "access": {
+      "read-only": {
+        "args": ["-s", "read-only", "-a", "never"],
+        "enforcement": "os-sandbox",
+        "capabilities": ["read"],
+        "enforced": "Codex's Windows sandbox (restricted token) denies every file write. Verified. It also cannot reach herdr-core (hc), so it reports through its final message, which the lead reads."
+      },
+      "edit": {
+        "args": ["-s", "workspace-write", "-a", "on-request"],
+        "taskArgs": ["--add-dir", "{taskDir}"],
+        "enforcement": "os-sandbox",
+        "capabilities": ["read", "write", "task-notes"],
+        "enforced": "Codex's Windows sandbox allows writes only in the working folder, the task record folder and %TEMP%. Verified. It cannot reach herdr-core (hc), and git commit fails inside the sandbox (git's ownership check), so the lead commits."
+      },
+      "default": {
+        "args": [],
+        "enforcement": "os-sandbox",
+        "capabilities": ["read", "write"],
+        "enforced": "Your ~/.codex/config.toml sandbox applies (Windows: elevated)."
+      }
+    }
+  }
+}

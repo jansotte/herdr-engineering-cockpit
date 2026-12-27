@@ -1,0 +1,24 @@
+{
+  "global": {
+    "ctrl-f1": "layout.switch:engineering-cockpit",
+    "ctrl-f2": "layout.switch:main",
+    "ctrl-f3": "layout.switch:terminals"
+  },
+  "layout:engineering-cockpit": {
+    "ctrl-shift-a": "cockpit.overview",
+    "ctrl-shift-h": "cockpit.attention",
+    "ctrl-shift-m": "cockpit.view",
+    "ctrl-shift-g": "cockpit.changes",
+    "ctrl-shift-i": "cockpit.files",
+    "ctrl-shift-d": "cockpit.expand",
+    "ctrl-shift-j": "cockpit.consoles",
+    "ctrl-shift-u": "cockpit.vscode",
+    "alt-pageup": "agent.prev",
+    "alt-pagedown": "agent.next",
+    "ctrl-shift-s": "cockpit.launch",
+    "ctrl-shift-r": "cockpit.scripts",
+    "f1": "cockpit.guide",
+    "ctrl-shift-q": "cockpit.workflow",
+    "shift-f10": "cockpit.menu"
+  }
+}

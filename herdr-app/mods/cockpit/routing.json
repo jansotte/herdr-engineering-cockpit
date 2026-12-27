@@ -1,0 +1,8 @@
+{
+  "_about": "Provider routing settings (core/routing.js). Eligibility comes first and is never traded for usage: a provider that is disabled, not allowed for the role, lacks a capability the role needs, or whose fresh reading shows a limit at/above exhaustedAt is not a candidate. Then eligible providers are scored. Stale readings are uncertain: they are scored at their pessimistic bound and the uncertainty is shown. Policies: Preferred (the role's provider unless it is near a limit), Balanced (best score), Independent (not the implementer's provider when another is eligible), Manual (no automatic choice). Provider and model preferences per role live in roles/*.md (preferred, providers.<p>.model / suitability); providers can be disabled in providers.json.",
+  "staleMinutes": 30,
+  "exhaustedAt": { "short": 98, "weekly": 98 },
+  "nearLimit": { "short": 90, "weekly": 90 },
+  "resetSoonMinutes": 45,
+  "weights": { "suitability": 1.0, "short": 1.2, "weekly": 1.0, "uncertainty": 0.4 }
+}

@@ -1,0 +1,132 @@
+{
+  "id": "root",
+  "type": "row",
+  "titlebar": "none",
+  "traffic_lights": [12, 13],
+  "theme": "engineering-cockpit",
+  "font": "JetBrains Mono",
+  "font_size": 14,
+  "font_weight": 500,
+  "ui_font": "Geist",
+  "terminal_padding": [10, 8],
+  "toast": "cockpit-toast",
+  "preview": "layouts/engineering-cockpit.svg",
+  "background": "canvas",
+  "divider": { "width": 1, "color": "border" },
+  "children": [
+    {
+      "id": "sidebar",
+      "type": "column",
+      "size": { "px": 300 },
+      "min": 240,
+      "max": 520,
+      "background": "chrome",
+      "children": [
+        { "id": "brand", "type": "block", "size": { "px": 38 }, "window_drag": true, "content": { "mod": "cockpit", "props": { "part": "brand" } } },
+        {
+          "id": "sidebar-lists",
+          "type": "column",
+          "children": [
+            { "id": "repos", "type": "block", "size": { "weight": 1 }, "min": 90, "content": { "mod": "cockpit", "props": { "part": "repos" } } },
+            { "id": "agents", "type": "block", "size": { "weight": 1.6 }, "min": 120, "content": { "mod": "cockpit", "props": { "part": "agents" } } }
+          ]
+        },
+        { "id": "usage", "type": "block", "size": { "px": 112 }, "content": { "mod": "cockpit", "props": { "part": "usage" } } }
+      ]
+    },
+    {
+      "id": "work",
+      "type": "column",
+      "resizable": false,
+      "children": [
+        { "id": "tabs", "type": "block", "size": { "px": 38 }, "window_drag": true, "content": { "mod": "cockpit", "props": { "part": "tabs" } } },
+        { "id": "workers", "type": "block", "size": { "px": 34 }, "content": { "mod": "cockpit", "props": { "part": "workers" } } },
+        {
+          "id": "work-body",
+          "type": "row",
+          "padding": 6,
+          "gap": 6,
+          "children": [
+            {
+              "id": "view",
+              "type": "stack",
+              "active": "split",
+              "children": [
+                {
+                  "id": "split",
+                  "type": "block",
+                  "content": {
+                    "tab": "active",
+                    "pane": {
+                      "gap": 6,
+                      "radius": 8,
+                      "background": "background",
+                      "lone": true,
+                      "border": { "width": 1, "color": "border" },
+                      "focus": { "width": 1, "color": "accent" },
+                      "header": { "content": { "mod": "cockpit-pane" }, "height": 28, "position": "top", "reveal": "always" }
+                    }
+                  }
+                },
+                {
+                  "id": "focus",
+                  "type": "column",
+                  "radius": 8,
+                  "background": "background",
+                  "border": { "width": 1, "color": "border" },
+                  "resizable": false,
+                  "children": [
+                    { "id": "lead", "type": "block", "size": { "px": 32 }, "content": { "mod": "cockpit", "props": { "part": "lead" } } },
+                    { "id": "lead-agent", "type": "block", "content": { "agent": "focused" } }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "panel",
+              "type": "column",
+              "hidden": true,
+              "size": { "px": 440 },
+              "min": 300,
+              "max": 4000,
+              "gap": 6,
+              "children": [
+                {
+                  "id": "panel-repos",
+                  "type": "block",
+                  "hidden": true,
+                  "size": { "px": 38 },
+                  "radius": 8,
+                  "border": { "width": 1, "color": "border" },
+                  "background": "chrome",
+                  "content": { "mod": "cockpit", "props": { "part": "workrepos" } }
+                },
+                {
+                  "id": "panel-head",
+                  "type": "block",
+                  "size": { "px": 112 },
+                  "min": 40,
+                  "max": 800,
+                  "radius": 8,
+                  "border": { "width": 1, "color": "border" },
+                  "background": "chrome",
+                  "content": { "mod": "cockpit", "props": { "part": "context" } }
+                },
+                {
+                  "id": "panel-body",
+                  "type": "stack",
+                  "active": "changes",
+                  "children": [
+                    { "id": "files", "type": "block", "content": { "mod": "cockpit-files" } },
+                    { "id": "changes", "type": "block", "content": { "mod": "cockpit-changes" } }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        { "id": "status", "type": "block", "size": { "px": 26 }, "content": { "mod": "cockpit", "props": { "part": "status" } } }
+      ]
+    }
+  ]
+}

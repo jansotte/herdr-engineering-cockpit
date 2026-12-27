@@ -1,0 +1,1 @@
+{ "name": "cockpit", "private": true, "type": "module", "description": "Engineering Cockpit: Herdr mod and the `cockpit` CLI share core/*.js" }

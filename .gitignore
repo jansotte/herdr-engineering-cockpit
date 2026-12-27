@@ -1,0 +1,20 @@
+# Machine-specific or written by Herdr / tools: never versioned.
+herdr-app/mods/*/gpui-kit.d.ts
+herdr-app/mods/*/jsconfig.json
+node_modules/
+*.error
+*.log
+.env
+.env.*
+# State that must stay local (should never be copied here, listed as a guard)
+shared.json
+view.json
+window*.json
+seen.json
+installed.json
+telemetry/
+data/
+.state/
+tasks/
+locks/
+*.jsonl
